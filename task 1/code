@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""
+Task 1: Reverse words in a sentence.
+
+Usage:
+  echo "hello world" | python3 code
+  python3 code "hello world"
+"""
+import sys
+
+def reverse_words(s: str) -> str:
+	return ' '.join(s.split()[::-1])
+
+def main() -> None:
+	if len(sys.argv) > 1:
+		s = ' '.join(sys.argv[1:])
+	else:
+		s = sys.stdin.read().strip()
+	if not s:
+		print('')
+		return
+	print(reverse_words(s))
+
+if __name__ == '__main__':
+	main()
